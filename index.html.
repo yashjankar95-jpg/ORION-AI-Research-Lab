@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>ORION AI Research Lab</title>
+
+<style>
+:root {
+  --bg:#080d19;
+  --panel:#111a2b;
+  --panel2:#17243a;
+  --text:#eef3ff;
+  --muted:#91a2bd;
+  --accent:#8b7cff;
+  --cyan:#36d9e8;
+  --green:#42d6a0;
+  --red:#ff7085;
+  --border:#26344b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1400px;margin:auto;min-height:100vh}
+header{
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#0c1423;
+  position:sticky;top:0;z-index:5;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:43px;height:43px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#7565ff,#24cbdc);
+  font-size:22px;font-weight:bold;
+}
+.brand h1{font-size:17px;margin:0}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.status{
+  color:var(--green);font-size:11px;
+  border:1px solid #246c58;padding:7px 10px;
+  border-radius:30px;
+}
+.layout{display:flex;min-height:calc(100vh - 85px)}
+nav{
+  width:225px;padding:20px 14px;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
+}
+.nav-title{
+  color:var(--muted);font-size:10px;
+  letter-spacing:2px;margin:14px 10px;
+}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;
+  width:100%;padding:13px 12px;
+  background:transparent;color:var(--muted);
+  border:0;border-radius:10px;text-align:left;
+  margin-bottom:5px;font-size:13px;
+}
+.nav-btn.active,.nav-btn:hover{
+  color:white;background:#202c47;
+}
+main{flex:1;padding:28px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:25px;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:25px}
+.hero{
+  padding:25px;border-radius:18px;
+  background:linear-gradient(120deg,#252653,#132c48);
+  border:1px solid #35416b;margin-bottom:22px;
+}
+.hero h2{font-size:23px}
+.hero p{color:#c4d2f2;font-size:13px;line-height:1.7}
+.eyebrow{
+  font-size:10px;letter-spacing:2px;
+  color:var(--cyan);font-weight:bold;margin-bottom:12px;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;margin-bottom:22px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:18px;
+  min-width:0;
+}
+.card-label{color:var(--muted);font-size:11px}
+.card-value{font-size:27px;font-weight:700;margin:13px 0 5px}
+.card-note{font-size:10px;color:var(--muted)}
+.section-title{font-size:15px;margin:22px 0 13px}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:19px;margin-bottom:17px;
+}
+.panel h3{font-size:14px;margin:0 0 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  padding:11px 16px;border-radius:9px;border:0;
+  background:var(--accent);color:white;font-weight:600;
+  font-size:12px;
+}
+.btn.secondary{
+  background:var(--panel2);border:1px solid var(--border);
+}
+.btn.danger{background:#562637}
+.btn:active{opacity:.8}
+label{
+  display:block;font-size:12px;color:#c9d5e8;
+  margin:15px 0 7px;
+}
+input,textarea,select{
+  width:100%;background:#0b1423;color:white;
+  border:1px solid var(--border);
+  padding:12px;border-radius:9px;outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--accent);
+}
+textarea{min-height:85px;resize:vertical;line-height:1.6}
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.metric-row{
+  display:flex;justify-content:space-between;
+  margin:15px 0 7px;font-size:12px;
+}
+.track{
+  height:8px;background:#26344b;
+  border-radius:20px;overflow:hidden;
+}
+.fill{
+  height:100%;background:linear-gradient(90deg,#8070ff,#35d9e8);
+  border-radius:20px;width:0%;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{
+  text-align:left;padding:12px 9px;
+  border-bottom:1px solid var(--border);font-size:11px;
+}
+th{color:var(--muted)}
+.empty{
+  text-align:center;padding:30px 10px;color:var(--muted);
+  font-size:12px;
+}
+.tag{
+  display:inline-block;padding:5px 8px;border-radius:20px;
+  background:#203a4c;color:var(--cyan);font-size:10px;
+}
+.tag.good{background:#173d34;color:var(--green)}
+.tag.bad{background:#482332;color:var(--red)}
+.note{color:var(--muted);font-size:11px;line-height:1.7}
+footer{
+  text-align:center;color:var(--muted);
+  font-size:10px;padding:25px;
+}
+.mobile-nav{display:none}
+.hidden{display:none!important}
+
+@media(max-width:850px){
+  nav{display:none}
+  main{padding:19px 14px 95px}
+  header{padding:14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr}
+  .brand h1{font-size:14px}
+  .status{font-size:9px}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:#111a2b;border-top:1px solid var(--border);
+    justify-content:space-around;padding:9px 3px;
+    z-index:10;
+  }
+  .mobile-nav button{
+    background:none;border:0;color:var(--muted);
+    font-size:10px;padding:7px 4px;
+  }
+  .mobile-nav button.active{color:var(--cyan)}
+  .hero{padding:19px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">Ω</div>
+    <div>
+      <h1>ORION AI</h1>
+      <p>RESEARCH LAB · VERSION 1.0</p>
+    </div>
+  </div>
+  <div class="status">● RESEARCH ACTIVE</div>
+</header>
+
+<div class="layout">
+
+<nav>
+  <div class="nav-title">WORKSPACE</div>
+  <button class="nav-btn active" data-page="dashboard">◈ Dashboard</button>
+  <button class="nav-btn" data-page="experiment">⚗ New Experiment</button>
+  <button class="nav-btn" data-page="history">▤ Research History</button>
+  <button class="nav-btn" data-page="analytics">◫ Analytics</button>
+  <div class="nav-title">SYSTEM</div>
+  <button class="nav-btn" data-page="about">ⓘ About ORION</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+  <div class="hero">
+    <div class="eyebrow">INTELLIGENCE RESEARCH PLATFORM</div>
+    <h2>Welcome to ORION AI</h2>
+    <p>
+      Research. Verify. Evaluate. Improve.<br>
+      Building a more reliable approach to Artificial Intelligence.
+    </p>
+    <div class="actions">
+      <button class="btn" onclick="navigate('experiment')">
+        + New Experiment
+      </button>
+      <button class="btn secondary" onclick="navigate('history')">
+        View Research
+      </button>
+    </div>
+  </div>
+
+  <h3 class="section-title">Research Overview</h3>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">Total Experiments</div>
+      <div class="card-value" id="total">0</div>
+      <div class="card-note">Recorded experiments</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Baseline Accuracy</div>
+      <div class="card-value" id="baseline">0%</div>
+      <div class="card-note">Human evaluated</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Verified Accuracy</div>
+      <div class="card-value" id="verified">0%</div>
+      <div class="card-note">Human evaluated</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Evidence Support</div>
+      <div class="card-value" id="evidence">0%</div>
+      <div class="card-note">Human evaluated</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Current Research Mission</h3>
+    <div class="eyebrow">EXPERIMENT 001</div>
+    <h3>AI Answer Verification</h3>
+    <p class="note">
+      Investigate whether evidence-based answer verification
+      improves answer reliability compared with baseline AI.
+    </p>
+    <span class="tag">IN PROGRESS</span>
+  </div>
+
+  <div class="panel">
+    <h3>Research Protocol</h3>
+    <p class="note">
+      01. Ask the same question to both approaches.<br>
+      02. Record both answers.<br>
+      03. Compare against a trusted reference.<br>
+      04. Evaluate evidence support.<br>
+      05. Analyze results and limitations.
+    </p>
+  </div>
+</section>
+
+<!-- EXPERIMENT -->
+<section id="experiment" class="page">
+  <h2>New Experiment</h2>
+  <p class="subtitle">Experiment 001 · AI Answer Verification</p>
+
+  <div class="panel">
+    <div class="eyebrow">STEP 01 · RESEARCH INPUT</div>
+
+    <label>Research Question *</label>
+    <textarea id="question" placeholder="Example: What is Python?"></textarea>
+
+    <label>Verified Reference Answer *</label>
+    <textarea id="reference" placeholder="Enter the independently checked correct answer"></textarea>
+
+    <div class="eyebrow" style="margin-top:25px">STEP 02 · AI RESPONSES</div>
+
+    <label>Baseline AI Answer *</label>
+    <textarea id="baselineAnswer" placeholder="Paste normal AI answer"></textarea>
+
+    <label>Evidence AI Answer *</label>
+    <textarea id="verifiedAnswer" placeholder="Paste evidence-checked AI answer"></textarea>
+
+    <label>Evidence Sources (URLs or references)</label>
+    <textarea id="sources" placeholder="Paste source URLs or reference details. One per line."></textarea>
+
+    <div class="eyebrow" style="margin-top:25px">STEP 03 · HUMAN EVALUATION</div>
+
+    <div class="form-grid">
+      <div>
+        <label>Is baseline answer correct?</label>
+        <select id="baselineCorrect">
+          <option value="">Select</option>
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+      <div>
+        <label>Is verified answer correct?</label>
+        <select id="verifiedCorrect">
+          <option value="">Select</option>
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Are verified claims supported by sources?</label>
+    <select id="evidenceSupported">
+      <option value="">Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+
+    <label>Research Notes</label>
+    <textarea id="notes" placeholder="Observations, errors, limitations..."></textarea>
+
+    <div class="actions" style="margin-top:22px">
+      <button class="btn" onclick="saveExperiment()">Save Experiment</button>
+      <button class="btn secondary" onclick="resetForm()">Clear Form</button>
+    </div>
+    <p class="note">* Required fields. Evaluation is manually entered by the researcher.</p>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+  <h2>Research History</h2>
+  <p class="subtitle">Your saved scientific experiments</p>
+  <div class="panel">
+    <div class="actions" style="justify-content:space-between">
+      <h3>Experiment Records</h3>
+      <button class="btn secondary" onclick="exportCSV()">Export CSV ↓</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Question</th>
+            <th>Baseline</th>
+            <th>Verified</th>
+            <th>Evidence</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="historyRows"></tbody>
+      </table>
+    </div>
+    <div id="emptyHistory" class="empty">No experiments saved yet.</div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics" class="page">
+  <h2>Research Analytics</h2>
+  <p class="subtitle">Measured performance across recorded experiments</p>
+
+  <div class="panel">
+    <h3>Baseline Accuracy</h3>
+    <div class="metric-row"><span>Correct baseline answers</span><b id="bText">0%</b></div>
+    <div class="track"><div class="fill" id="bBar"></div></div>
+
+    <div class="metric-row"><span>Correct verified answers</span><b id="vText">0%</b></div>
+    <div class="track"><div class="fill" id="vBar"></div></div>
+
+    <div class="metric-row"><span>Evidence support</span><b id="eText">0%</b></div>
+    <div class="track"><div class="fill" id="eBar"></div></div>
+  </div>
+
+  <div class="panel">
+    <h3>Performance Difference</h3>
+    <div class="card-value" id="difference">0.0 pp</div>
+    <p class="note">
+      Verified accuracy minus baseline accuracy, measured in
+      percentage points. Positive values indicate a higher
+      observed accuracy in the verified approach.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <h2>About ORION AI</h2>
+  <p class="subtitle">Open Research Intelligence & Optimization Network</p>
+
+  <div class="panel">
+    <div class="eyebrow">OUR MISSION</div>
+    <h3>Building more reliable AI research systems</h3>
+    <p class="note">
+      ORION is an independent experimental research project
+      focused on AI answer reliability, evidence verification,
+      error analysis and measurable improvements.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Technology</h3>
+    <p class="note">
+      Frontend: HTML, CSS, JavaScript<br>
+      Storage: Browser Local Storage<br>
+      Evaluation: Human-reviewed metrics<br>
+      Planned: AI Model API integration, automated evidence
+      retrieval and reproducible benchmarking.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Research Integrity</h3>
+    <p class="note">
+      ORION does not claim that an answer is verified merely
+      because an AI says so. Human evaluation and independent
+      evidence checks are required. All results should include
+      their limitations.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Project Information</h3>
+    <p class="note">
+      Project: ORION AI Research Lab<br>
+      Version: 1.0.0<br>
+      Experiment: 001<br>
+      Storage: This browser only
+    </p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="mobile-nav">
+  <button class="active" data-page="dashboard">◈<br>Home</button>
+  <button data-page="experiment">⚗<br>Experiment</button>
+  <button data-page="history">▤<br>History</button>
+  <button data-page="analytics">◫<br>Analytics</button>
+  <button data-page="about">ⓘ<br>About</button>
+</div>
+
+<footer>
+  ORION AI RESEARCH LAB · EXPERIMENTAL PLATFORM<br>
+  Independent Research Project · Version 1.0
+</footer>
+</div>
+
+<script>
+const KEY = "orion_ai_research_v1";
+
+function getRecords(){
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || "[]");
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveRecords(records){
+  localStorage.setItem(KEY,JSON.stringify(records));
+}
+
+function navigate(page){
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.toggle("active",p.id===page);
+  });
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+  if(page==="history") renderHistory();
+  if(page==="dashboard" || page==="analytics") updateDashboard();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    navigate(button.dataset.page);
+  });
+});
+
+function resetForm(){
+  [
+    "question","reference","baselineAnswer","verifiedAnswer",
+    "sources","baselineCorrect","verifiedCorrect",
+    "evidenceSupported","notes"
+  ].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+}
+
+function saveExperiment(){
+  const ids=[
+    "question","reference","baselineAnswer","verifiedAnswer",
+    "baselineCorrect","verifiedCorrect","evidenceSupported"
+  ];
+
+  for(const id of ids){
+    if(!document.getElementById(id).value.trim()){
+      alert("Please complete all required fields.");
+      document.getElementById(id).focus();
+      return;
+    }
+  }
+
+  const records=getRecords();
+
+  const record={
+    id:"OR-"+String(Date.now()),
+    date:new Date().toISOString(),
+    question:document.getElementById("question").value.trim(),
+    reference:document.getElementById("reference").value.trim(),
+    baselineAnswer:document.getElementById("baselineAnswer").value.trim(),
+    verifiedAnswer:document.getElementById("verifiedAnswer").value.trim(),
+    sources:document.getElementById("sources").value.trim(),
+    baselineCorrect:Number(document.getElementById("baselineCorrect").value),
+    verifiedCorrect:Number(document.getElementById("verifiedCorrect").value),
+    evidenceSupported:Number(document.getElementById("evidenceSupported").value),
+    notes:document.getElementById("notes").value.trim()
+  };
+
+  records.push(record);
+  saveRecords(records);
+
+  alert("Experiment successfully saved!");
+  resetForm();
+  updateDashboard();
+  navigate("history");
+}
+
+function average(records,key){
+  if(!records.length) return 0;
+  return records.reduce((sum,r)=>sum+Number(r[key]),0)/records.length*100;
+}
+
+function updateDashboard(){
+  const records=getRecords();
+  const b=average(records,"baselineCorrect");
+  const v=average(records,"verifiedCorrect");
+  const e=average(records,"evidenceSupported");
+
+  document.getElementById("total").textContent=records.length;
+  document.getElementById("baseline").textContent=b.toFixed(1)+"%";
+  document.getElementById("verified").textContent=v.toFixed(1)+"%";
+  document.getElementById("evidence").textContent=e.toFixed(1)+"%";
+
+  setMetric("b",b);
+  setMetric("v",v);
+  setMetric("e",e);
+
+  document.getElementById("difference").textContent=
+    (v-b>=0?"+":"")+(v-b).toFixed(1)+" pp";
+}
+
+function setMetric(prefix,value){
+  document.getElementById(prefix+"Text").textContent=value.toFixed(1)+"%";
+  document.getElementById(prefix+"Bar").style.width=value+"%";
+}
+
+function renderHistory(){
+  const records=getRecords();
+  const body=document.getElementById("historyRows");
+  body.innerHTML="";
+
+  document.getElementById("emptyHistory").style.display=
+    records.length?"none":"block";
+
+  records.slice().reverse().forEach(r=>{
+    const tr=document.createElement("tr");
+
+    function cell(value){
+      const td=document.createElement("td");
+      td.textContent=value;
+      return td;
+    }
+
+    tr.appendChild(cell(r.id));
+    tr.appendChild(cell(r.question.length>35?r.question.slice(0,35)+"...":r.question));
+    tr.appendChild(cell(r.baselineCorrect?"Correct":"Incorrect"));
+    tr.appendChild(cell(r.verifiedCorrect?"Correct":"Incorrect"));
+    tr.appendChild(cell(r.evidenceSupported?"Supported":"Not supported"));
+
+    const action=document.createElement("td");
+    const btn=document.createElement("button");
+    btn.className="btn danger";
+    btn.textContent="Delete";
+    btn.onclick=()=>deleteRecord(r.id);
+    action.appendChild(btn);
+    tr.appendChild(action);
+
+    body.appendChild(tr);
+  });
+}
+
+function deleteRecord(id){
+  if(!confirm("Delete this experiment permanently from this browser?"))return;
+  saveRecords(getRecords().filter(r=>r.id!==id));
+  renderHistory();
+  updateDashboard();
+}
+
+function exportCSV(){
+  const records=getRecords();
+  if(!records.length){
+    alert("No research records to export.");
+    return;
+  }
+
+  const fields=[
+    "id","date","question","reference","baselineAnswer",
+    "verifiedAnswer","sources","baselineCorrect",
+    "verifiedCorrect","evidenceSupported","notes"
+  ];
+
+  const escapeCSV=value=>
+    '"'+String(value??"").replace(/"/g,'""')+'"';
+
+  const csv=[
+    fields.join(","),
+    ...records.map(r=>fields.map(f=>escapeCSV(r[f])).join(","))
+  ].join("\r\n");
+
+  const blob=new Blob(["\uFEFF"+csv],{
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="ORION_AI_Research_Results.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+updateDashboard();
+renderHistory();
+</script>
+
+</body>
+</html>
